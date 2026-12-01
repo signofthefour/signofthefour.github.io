@@ -37,6 +37,7 @@ expected_navigation = [
     ("About", "#about"),
     ("Research", "#projects"),
     ("Publications", "#publications"),
+    ("Blog", "blog/index.html"),
     ("Experience", "#experience"),
     ("Contact", "#contact"),
 ]
@@ -48,7 +49,7 @@ for nav_class in ("nav-link", "mob-link"):
         if nav_class in link["class"]
     ]
     assert navigation == expected_navigation, (
-        f"{nav_class} navigation should expose five primary destinations; got {navigation}"
+        f"{nav_class} navigation should expose the primary destinations; got {navigation}"
     )
 
 hero_actions = [

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Tan Dat Nguyen</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script>
+  try {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (error) {
+    // The blog can still be read when browser storage is unavailable.
+  }
+</script>
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --paper-deep: #f4f0e9;
+    --human: #e9e3da;
+    --ink: #292826;
+    --muted: #6d6761;
+    --line: #e7e0d7;
+    --brick: #ad4435;
+  }
+  :root.dark {
+    color-scheme: dark;
+    --paper: #1d1c1a;
+    --paper-deep: #252320;
+    --human: #46413b;
+    --ink: #f2eee7;
+    --muted: #aaa39a;
+    --line: #3b3732;
+    --brick: #e17a67;
+  }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 'Be Vietnam Pro', system-ui, sans-serif; }
+  .blog-header { max-width: 936px; margin-inline: auto; padding: 1rem clamp(1rem, 4vw, 2rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); font-size: .875rem; }
+  .site-wordmark { color: var(--ink); font-weight: 700; letter-spacing: .08em; text-decoration: none; }
+  .site-wordmark span, .home-link:hover { color: var(--brick); }
+  .home-link { color: var(--muted); text-underline-offset: .2em; }
+  a:focus-visible, .featured-figure:focus-visible { outline: 2px solid var(--brick); outline-offset: 3px; }
+  main { max-width: 936px; margin: clamp(2.5rem, 8vw, 6rem) auto 5rem; padding-inline: clamp(1rem, 4vw, 2rem); }
+  h1, h2 { font-family: Lora, Georgia, serif; font-weight: 500; }
+  h1 { margin: 0 0 clamp(1.75rem, 5vw, 3rem); font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1; letter-spacing: -.04em; }
+  h1::after { content: ''; display: block; width: 2.2rem; margin-top: .75rem; border-top: 2px solid var(--brick); }
+  .featured { border: 1px solid var(--line); background: var(--paper-deep); }
+  .featured-copy { padding: clamp(1.25rem, 5vw, 3rem); }
+  .featured time { color: var(--brick); font: .875rem 'DM Mono', monospace; }
+  .featured h2 { max-width: 25ch; margin: .55rem 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.85rem); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+  .featured p { margin: 0; max-width: 60ch; color: var(--muted); }
+  .read-link { display: inline-block; margin-top: 1.25rem; padding: .5rem .85rem; border: 1px solid var(--brick); color: var(--brick); font-size: .9rem; font-weight: 600; text-decoration: none; }
+  .read-link:hover { background: var(--brick); color: var(--paper); }
+  .featured-figure { margin: 0; padding: clamp(.85rem, 3vw, 1.75rem); border-top: 1px solid var(--line); background: var(--paper); }
+  .featured-figure svg { display: block; margin-inline: auto; width: 100%; max-width: 680px; height: auto; font-family: Georgia, serif; fill: var(--ink); }
+  .featured-figure .lab { font-size: 13px; }
+  .featured-figure .utt { font-size: 12.5px; }
+  .featured-figure .note { fill: var(--muted); font-size: 11.5px; font-style: italic; }
+  .featured-figure .h { fill: var(--human); stroke: var(--muted); }
+  .featured-figure .a { fill: var(--ink); }
+  .featured-figure .arr { fill: none; stroke: var(--muted); stroke-width: 1.1; }
+  .featured-figure [stroke="#ddd"] { stroke: var(--line); }
+  .featured-figure [fill="#fff"] { fill: var(--paper); }
+  .featured-figure [fill="#444"] { fill: var(--muted); }
+  @media (max-width: 480px) {
+    .featured-figure { overflow-x: auto; }
+    .featured-figure svg { min-width: 440px; }
+  }
+</style>
+</head>
+<body>
+<header class="blog-header">
+  <a class="site-wordmark" href="../index.html" aria-label="Tan Dat Nguyen — home">TDN<span>.</span></a>
+  <a class="home-link" href="../index.html">Personal site</a>
+</header>
+<main>
+  <h1>Blog</h1>
+  <article class="featured" aria-labelledby="featured-title">
+    <div class="featured-copy">
+      <time datetime="2026-12-01">December 1, 2026</time>
+      <h2 id="featured-title">Turn-Taking Conditions in Multiparty Full-Duplex Dialogue</h2>
+      <p>Three humans (A, B, C) and one voice agent share a single conversational floor.</p>
+      <a class="read-link" href="2026-12-01-turn-taking-conditions-multiparty-full-duplex.html" aria-describedby="featured-title">Read the article</a>
+    </div>
+    <div class="featured-figure" role="region" aria-label="Article diagram preview" tabindex="0">
+      <svg viewBox="0 0 640 200" role="img" aria-label="Dyadic versus multiparty full-duplex schematic">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+      </marker></defs>
+      <text class="lab" x="150" y="18" text-anchor="middle" font-weight="bold">Dyadic full-duplex</text>
+      <circle cx="55" cy="100" r="24" class="h"/><text class="utt" x="55" y="104" text-anchor="middle">User</text>
+      <rect class="a" x="200" y="78" width="80" height="44" rx="3"/><text class="utt" x="240" y="104" text-anchor="middle" fill="#fff">Model</text>
+      <path class="arr" d="M80 90 H197" marker-end="url(#ah)"/><text class="note" x="138" y="82" text-anchor="middle">user audio</text>
+      <path class="arr" d="M198 110 H82" marker-end="url(#ah)"/><text class="note" x="138" y="126" text-anchor="middle">model audio</text>
+      <text class="note" x="150" y="170" text-anchor="middle">both streams active simultaneously;</text>
+      <text class="note" x="150" y="184" text-anchor="middle">all input is addressed to the model</text>
+      <line x1="320" y1="10" x2="320" y2="190" stroke="#ddd"/>
+      <text class="lab" x="490" y="18" text-anchor="middle" font-weight="bold">Multiparty full-duplex</text>
+      <circle cx="375" cy="50" r="18" class="h"/><text class="utt" x="375" y="54" text-anchor="middle">A</text>
+      <circle cx="375" cy="100" r="18" class="h"/><text class="utt" x="375" y="104" text-anchor="middle">B</text>
+      <circle cx="375" cy="150" r="18" class="h"/><text class="utt" x="375" y="154" text-anchor="middle">C</text>
+      <path class="arr" d="M393 55 L450 98"/><path class="arr" d="M393 100 H450"/><path class="arr" d="M393 145 L450 102"/>
+      <path class="arr" d="M450 100 H517" marker-end="url(#ah)"/>
+      <text class="note" x="484" y="92" text-anchor="middle">mixed input</text>
+      <rect class="a" x="520" y="78" width="80" height="44" rx="3"/><text class="utt" x="560" y="104" text-anchor="middle" fill="#fff">Agent</text>
+      <path class="arr" d="M560 124 V172 H398" marker-end="url(#ah)"/>
+      <text class="note" x="480" y="188" text-anchor="middle">agent audio is heard by everyone</text>
+    </svg>
+    </div>
+  </article>
+</main>
+</body>
+</html>
