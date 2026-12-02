@@ -49,6 +49,7 @@
   h1 { margin: 0 0 clamp(1.75rem, 5vw, 3rem); font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1; letter-spacing: -.04em; }
   h1::after { content: ''; display: block; width: 2.2rem; margin-top: .75rem; border-top: 2px solid var(--brick); }
   .featured { border: 1px solid var(--line); background: var(--paper-deep); }
+  .featured + .featured { margin-top: 1.5rem; }
   .featured-copy { padding: clamp(1.25rem, 5vw, 3rem); }
   .featured time { color: var(--brick); font: .875rem 'DM Mono', monospace; }
   .featured h2 { max-width: 25ch; margin: .55rem 0 .75rem; font-size: clamp(1.6rem, 4.5vw, 2.85rem); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
@@ -112,6 +113,15 @@
     </svg>
     </div>
   </article>
+  <article class="featured" aria-labelledby="mamtra-title">
+    <div class="featured-copy">
+      <time datetime="2026-09-01">September 1, 2026</time>
+      <h2 id="mamtra-title">MamTra: How Much Attention Does Text-to-Speech Need?</h2>
+      <p>We replaced attention layers in a pretrained speech model and measured what the model saved and where it started to make more mistakes.</p>
+      <a class="read-link" href="2026-09-01-mamtra-speech-synthesis.html" aria-describedby="mamtra-title">Read the article</a>
+    </div>
+  </article>
 </main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cba7aa3fd80b4e7ca7681c8bd27ee04c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
