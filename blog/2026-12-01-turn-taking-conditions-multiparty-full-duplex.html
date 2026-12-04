@@ -156,6 +156,8 @@
     th, td { padding-inline: .25rem; }
   }
 </style>
+<link rel="stylesheet" href="post-contents.css">
+<script src="post-contents.js" defer></script>
 </head>
 <body>
 <header class="blog-header">
@@ -163,13 +165,32 @@
   <nav aria-label="Blog navigation"><a href="index.html">Blog</a></nav>
 </header>
 <main>
-<div class="blog-date"><time datetime="2026-12-01">December 1, 2026</time></div>
-<figure style="margin:0">
-  <h1>Turn-Taking Conditions in Multiparty Full-Duplex Dialogue</h1>
-  <p class="sub">Three humans (A, B, C) and one voice agent share a single conversational floor.</p>
+<article>
+  <header>
+    <div class="blog-date"><time datetime="2026-12-01">December 1, 2026</time></div>
+    <h1>Turn-Taking Conditions in Multiparty Full-Duplex Dialogue</h1>
+    <p class="sub">Three humans (A, B, C) and one voice agent share a single conversational floor.</p>
+  </header>
 
+  <nav class="post-contents" aria-label="Table of contents">
+    <button class="post-contents-toggle" type="button" aria-label="On this page" aria-expanded="false" aria-controls="post-contents-panel"></button>
+    <div class="post-contents-panel" id="post-contents-panel">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#multiparty-dialogue">1. Multiparty full-duplex dialogue</a></li>
+        <li><a href="#theoretical-background">2. Theoretical background</a></li>
+        <li><a href="#turn-taking-conditions">3. Turn-taking conditions</a></li>
+        <li><a href="#multiparty-challenges">4. Additional multiparty challenges</a></li>
+        <li><a href="#research-questions">5. Research questions</a></li>
+        <li><a href="#references">References</a></li>
+      </ul>
+    </div>
+  </nav>
+
+<div class="post-body">
+<figure style="margin:0">
   <section class="intro">
-    <h2>1. What is a multiparty full-duplex spoken dialogue model?</h2>
+    <h2 id="multiparty-dialogue">1. What is a multiparty full-duplex spoken dialogue model?</h2>
     <p>A <b>full-duplex</b> spoken dialogue model listens and speaks at the same time. It does not wait for the user to finish and then reply, as cascaded or half-duplex systems do. It processes the incoming audio stream continuously while generating its own output stream, as in Moshi’s dual-stream design <a class="cite" href="#ref5">[5]</a>. This lets it handle overlap, backchannels (“mm-hm”), interruptions and barge-in.</p>
     <p>Most full-duplex models assume a <b>dyadic</b> setting: one user and one model. Anything on the input stream comes from “the user” and is meant for the model. In a <b>multiparty</b> setting, the model is one participant among three or more speakers. The input stream now carries several voices, and many utterances are not addressed to the agent. Besides deciding <i>when</i> to speak, the agent must also work out:</p>
     <ol>
@@ -201,7 +222,7 @@
   </section>
 
   <section class="intro">
-  <h2 class="sec">2. Theoretical background</h2>
+  <h2 class="sec" id="theoretical-background">2. Theoretical background</h2>
   <p>The challenges in this note are not new to conversation analysis. They follow from three classic accounts of how people manage talk in groups. Dyadic full-duplex models get away with ignoring these accounts, because with two parties most of the decisions they describe are trivial.</p>
 
   <h3>2.1 Turn allocation</h3>
@@ -229,7 +250,7 @@
   <p>Traum <a class="cite" href="#ref13">[13]</a> listed the core issues for multiparty dialogue agents: recognising who is speaking, who is addressed, who should speak next, and how grounding works with several partners. Bohus and Horvitz <a class="cite" href="#ref14">[14]</a> built situated multiparty turn-taking around vision-based engagement and gaze tracking. The full-duplex setting studied here removes those visual cues and any scenario description, so the same problems must be solved from a single audio stream, in real time.</p>
 </section>
 
-  <h2 class="sec">3. Turn-taking conditions</h2>
+  <h2 class="sec" id="turn-taking-conditions">3. Turn-taking conditions</h2>
   <p class="cap" style="margin-top:0">The three conditions follow the turn-allocation rules <a class="cite" href="#ref6">[6]</a> in Figure 2. In <i>explicit</i> turn-taking, the current speaker selects the agent (rule 1a). In <i>implicit</i> turn-taking, the agent self-selects because the context gives it the turn (rule 1b). In <i>negative</i> turn-taking, someone else is selected, someone else starts first, or the current speaker continues.</p>
   <div class="legend">
     <span><i class="sw h"></i>Human speech</span>
@@ -313,7 +334,7 @@
   </figcaption>
 </figure>
 <section class="intro">
-  <h2 class="sec">4. Additional challenges multiparty brings</h2>
+  <h2 class="sec" id="multiparty-challenges">4. Additional challenges multiparty brings</h2>
 
   <h3>4.1 Who said what</h3>
   <p>A dyadic model never has to ask who is speaking. In multiparty audio, attribution comes in two stages:</p>
@@ -481,7 +502,7 @@
 
 
 <section class="intro">
-  <h2 class="sec">5. Research questions</h2>
+  <h2 class="sec" id="research-questions">5. Research questions</h2>
   <p>The challenges above suggest six research questions. RQ1 concerns how speakers are represented in the input. RQ2–RQ4 concern the <i>width</i> (number of speakers) and <i>depth</i> (length, memory, topics) of a conversation, and how the two interact. RQ5–RQ6 concern turn-taking decisions that arise only in multiparty settings and the cues that support them.</p>
   <svg viewBox="0 0 640 312" role="img" aria-label="Width by depth map of research questions"><rect x="121" y="30" width="26" height="220" fill="#f1f1f1"/><text class="note" x="138" y="150" transform="rotate(-90 138 150)">dyadic only</text><line x1="134.0" y1="30" x2="134.0" y2="250" stroke="#eee"/><text class="note" x="134.0" y="266" text-anchor="middle">2</text><line x1="197.71428571428572" y1="30" x2="197.71428571428572" y2="250" stroke="#eee"/><text class="note" x="197.71428571428572" y="266" text-anchor="middle">3</text><line x1="261.42857142857144" y1="30" x2="261.42857142857144" y2="250" stroke="#eee"/><text class="note" x="261.42857142857144" y="266" text-anchor="middle">4</text><line x1="325.1428571428571" y1="30" x2="325.1428571428571" y2="250" stroke="#eee"/><text class="note" x="325.1428571428571" y="266" text-anchor="middle">5</text><line x1="388.8571428571429" y1="30" x2="388.8571428571429" y2="250" stroke="#eee"/><text class="note" x="388.8571428571429" y="266" text-anchor="middle">6</text><line x1="452.57142857142856" y1="30" x2="452.57142857142856" y2="250" stroke="#eee"/><text class="note" x="452.57142857142856" y="266" text-anchor="middle">7</text><line x1="516.2857142857142" y1="30" x2="516.2857142857142" y2="250" stroke="#eee"/><text class="note" x="516.2857142857142" y="266" text-anchor="middle">8</text><line x1="580.0" y1="30" x2="580.0" y2="250" stroke="#eee"/><text class="note" x="580.0" y="266" text-anchor="middle">9+</text><line x1="120" y1="235" x2="590" y2="235" stroke="#eee"/><text class="note" x="112" y="239" text-anchor="end"><1 min</text><line x1="120" y1="175" x2="590" y2="175" stroke="#eee"/><text class="note" x="112" y="179" text-anchor="end">~2 min</text><line x1="120" y1="105" x2="590" y2="105" stroke="#eee"/><text class="note" x="112" y="109" text-anchor="end">~10 min</text><line x1="120" y1="45" x2="590" y2="45" stroke="#eee"/><text class="note" x="112" y="49" text-anchor="end">30+ min</text><path class="arr" d="M120 250 H600" marker-end="url(#ah)"/><path class="arr" d="M120 250 V16" marker-end="url(#ah)"/><text class="lab" x="355.0" y="284" text-anchor="middle"><tspan font-weight="bold">Width</tspan>: participants in the conversation</text><text class="lab" x="40" y="140.0" text-anchor="middle" transform="rotate(-90 40 140.0)"><tspan font-weight="bold">Depth</tspan>: length / topics</text><rect x="227.42857142857144" y="228" width="68.0" height="20" rx="3" fill="#e4e4e4" stroke="#1a1a1a"/><text class="utt" x="261.42857142857144" y="242" text-anchor="middle" font-size="11.5">MP-Bench</text><text class="note" x="301.42857142857144" y="242">short synthetic clips</text><rect x="227.42857142857144" y="202" width="117.71428571428567" height="20" rx="3" fill="#e4e4e4" stroke="#1a1a1a"/><text class="utt" x="286.2857142857143" y="216" text-anchor="middle" font-size="11.5">Duplex-MPE</text><text class="note" x="351.1428571428571" y="216">3–4 humans + agent</text><rect x="126.0" y="165" width="219.1428571428571" height="20" rx="3" fill="#e4e4e4" stroke="#1a1a1a"/><text class="utt" x="235.57142857142856" y="179" text-anchor="middle" font-size="11.5">MultiPartyTurnBench</text><text class="note" x="351.1428571428571" y="179">~1.7 min avg</text><rect x="187.71428571428572" y="35" width="402.2857142857143" height="20" rx="3" fill="#e4e4e4" stroke="#1a1a1a"/><text class="utt" x="388.8571428571429" y="49" text-anchor="middle" font-size="11.5">MultiTalkBench (real meetings)</text><text class="note" x="388.8571428571429" y="70" text-anchor="middle">avg 32.6 min; results for 3 vs. larger groups</text><path d="M197.71428571428572 296 H516.2857142857142" class="arr" marker-end="url(#ah)" stroke-width="1.6"/><text class="utt" x="524.2857142857142" y="300" font-weight="bold">RQ2</text><path d="M620 238 V60" class="arr" marker-end="url(#ah)" stroke-width="1.6"/><text class="utt" x="620" y="50" text-anchor="middle" font-weight="bold">RQ3</text><rect x="197.71428571428572" y="88" width="318.5714285714285" height="72" fill="#fff" stroke="#1a1a1a" stroke-dasharray="5 3"/><text class="utt" x="357.0" y="118" text-anchor="middle" font-weight="bold">RQ4: controlled width × depth grid</text><text class="note" x="357.0" y="136" text-anchor="middle">N × length × single/multi-topic, varied jointly:</text><text class="note" x="357.0" y="150" text-anchor="middle">largely unexplored</text></svg>
   <p class="cap"><b>Figure 11.</b> Where existing multiparty benchmarks sit along width and depth, and where RQ2–RQ4 probe. Each benchmark covers roughly one region, and none varies width and depth jointly under control. Positions are approximate, based on reported participant counts and durations <a class="cite" href="#ref1">[1]</a>, <a class="cite" href="#ref2">[2]</a>, <a class="cite" href="#ref3">[3]</a>, <a class="cite" href="#ref4">[4]</a>.</p>
@@ -544,9 +565,11 @@
 </section>
 
 <section class="intro refs">
-  <h2 class="sec">References</h2>
+  <h2 class="sec" id="references">References</h2>
   <ol><li id="ref1"><span class="rn">[1]</span> Y.-J. Shih, S.-Y. S. Kuan, G.-T. Lin, K.-W. Chang, S. Arora, S.-w. Yang, A. Mohamed, S. Watanabe, H.-y. Lee, and D. Harwath. <i>MP-Bench: Evaluating Voice Agents as a Multiparty Conversation Participant.</i> <a href="https://arxiv.org/abs/2609.13076">arXiv:2609.13076, 2026.</a></li><li id="ref2"><span class="rn">[2]</span> K. Wang, H. Ren, Z. Lu, Y. Yang, Z. Zong, M. Zhan, and H. Li. <i>MultiTalk: Scaling Full-Duplex Speech Models to Long, Multi-Party, Bilingual Conversation.</i> <a href="https://arxiv.org/abs/2609.36903">arXiv:2609.36903, 2026.</a></li><li id="ref3"><span class="rn">[3]</span> P. Mathur and D. Manocha. <i>MultiPartyTurnBench: Benchmarking Floor Control in Multi-Party Spoken Dialogue.</i> <a href="https://arxiv.org/abs/2610.20172">arXiv:2610.20172, 2026.</a></li><li id="ref4"><span class="rn">[4]</span> C. Ma, W. Feng, W. Jin, G. Dai, T. Xie, Y. Ma, Z. Kang, X. Zhao, X. Zheng, and F. Chao. <i>Duplex-MPE: Benchmarking Multi-Party Interaction in Full-Duplex Dialogue.</i> <a href="https://arxiv.org/abs/2609.31948">arXiv:2609.31948, 2026.</a></li><li id="ref5"><span class="rn">[5]</span> A. Défossez, L. Mazaré, M. Orsini, A. Royer, P. Pérez, H. Jégou, E. Grave, and N. Zeghidour. <i>Moshi: a speech-text foundation model for real-time dialogue.</i> <a href="https://arxiv.org/abs/2410.00037">arXiv:2410.00037, 2024.</a></li><li id="ref6"><span class="rn">[6]</span> H. Sacks, E. A. Schegloff, and G. Jefferson. <i>A simplest systematics for the organization of turn-taking for conversation.</i> Language, 50(4):696–735, 1974.</li><li id="ref7"><span class="rn">[7]</span> E. Goffman. <i>Forms of Talk</i> (“Footing”). University of Pennsylvania Press, 1981.</li><li id="ref8"><span class="rn">[8]</span> H. H. Clark and T. B. Carlson. <i>Hearers and speech acts.</i> Language, 58(2):332–373, 1982.</li><li id="ref9"><span class="rn">[9]</span> C. Edelsky. <i>Who’s got the floor?</i> Language in Society, 10(3):383–421, 1981.</li><li id="ref10"><span class="rn">[10]</span> V. H. Yngve. <i>On getting a word in edgewise.</i> Papers from the Sixth Regional Meeting of the Chicago Linguistic Society, 567–578, 1970.</li><li id="ref11"><span class="rn">[11]</span> E. A. Schegloff. <i>Overlapping talk and the organization of turn-taking for conversation.</i> Language in Society, 29(1):1–63, 2000.</li><li id="ref12"><span class="rn">[12]</span> H. H. Clark and S. E. Brennan. <i>Grounding in communication.</i> In Perspectives on Socially Shared Cognition, 127–149. APA, 1991.</li><li id="ref13"><span class="rn">[13]</span> D. Traum. <i>Issues in multiparty dialogues.</i> In Advances in Agent Communication, LNAI 2922, 201–211. Springer, 2004.</li><li id="ref14"><span class="rn">[14]</span> D. Bohus and E. Horvitz. <i>Multiparty turn taking in situated dialog: Study, lessons, and directions.</i> In Proc. SIGDIAL, 2011.</li></ol>
 </section>
+</div>
+</article>
 </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cba7aa3fd80b4e7ca7681c8bd27ee04c"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
